@@ -31,29 +31,29 @@ public class ReceiptDetailRepository : IReceiptDetailRepository
             throw new ArgumentNullException(nameof(entity), "The entity to delete cannot be null.");
         }
 
-        this.context.ReceiptDetails.Remove(entity);
+        this.context.ReceiptsDetails.Remove(entity);
     }
 
     public async Task DeleteByIdAsync(int id)
     {
-        var receiptDetail = await this.context.ReceiptDetails.FirstOrDefaultAsync(x => x.Id == id);
+        var receiptDetail = await this.context.ReceiptsDetails.FirstOrDefaultAsync(x => x.Id == id);
 
         if (receiptDetail == null)
         {
             throw new ArgumentException("The entity to delete cannot be null.");
         }
 
-        this.context.ReceiptDetails.Remove(receiptDetail);
+        this.context.ReceiptsDetails.Remove(receiptDetail);
     }
 
     public async Task<IEnumerable<ReceiptDetail>> GetAllAsync()
     {
-        return await this.context.ReceiptDetails.ToListAsync();
+        return await this.context.ReceiptsDetails.ToListAsync();
     }
 
     public async Task<IEnumerable<ReceiptDetail>> GetAllWithDetailsAsync()
     {
-        return await this.context.ReceiptDetails
+        return await this.context.ReceiptsDetails
             .Include(rd => rd.Product)
                 .ThenInclude(p => p.Category)
             .Include(rd => rd.Receipt)
@@ -62,7 +62,7 @@ public class ReceiptDetailRepository : IReceiptDetailRepository
 
     public async Task<ReceiptDetail?> GetByIdAsync(int id)
     {
-        return await this.context.ReceiptDetails.FindAsync(id);
+        return await this.context.ReceiptsDetails.FindAsync(id);
     }
 
     public void Update(ReceiptDetail entity)
@@ -72,6 +72,6 @@ public class ReceiptDetailRepository : IReceiptDetailRepository
             throw new ArgumentNullException(nameof(entity), "The entity to update cannot be null.");
         }
 
-        this.context.ReceiptDetails.Update(entity);
+        this.context.ReceiptsDetails.Update(entity);
     }
 }

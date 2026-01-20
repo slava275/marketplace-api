@@ -44,7 +44,7 @@ internal sealed class ReceiptDetailRepositoryTests
         await receiptDetailRepository.AddAsync(receiptDetail);
         _ = await context.SaveChangesAsync();
 
-        Assert.That(context.ReceiptDetails.Count(), Is.EqualTo(6), message: "AddAsync method works incorrect");
+        Assert.That(context.ReceiptsDetails.Count(), Is.EqualTo(6), message: "AddAsync method works incorrect");
     }
 
     [Test]
@@ -57,7 +57,7 @@ internal sealed class ReceiptDetailRepositoryTests
         await receiptDetailRepository.DeleteByIdAsync(1);
         _ = await context.SaveChangesAsync();
 
-        Assert.That(context.ReceiptDetails.Count(), Is.EqualTo(4), message: "DeleteByIdAsync works incorrect");
+        Assert.That(context.ReceiptsDetails.Count(), Is.EqualTo(4), message: "DeleteByIdAsync works incorrect");
     }
 
     [Test]

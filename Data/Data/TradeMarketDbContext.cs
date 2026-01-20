@@ -20,5 +20,5 @@ public class TradeMarketDbContext : DbContext
 
     public DbSet<Receipt> Receipts => this.Set<Receipt>();
 
-    public DbSet<ReceiptDetail> ReceiptDetails => this.Set<ReceiptDetail>();
+    public DbSet<ReceiptDetail> ReceiptsDetails => this.Set<ReceiptDetail>();
 }
