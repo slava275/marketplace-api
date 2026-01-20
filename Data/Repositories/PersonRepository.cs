@@ -56,7 +56,7 @@ public class PersonRepository : IPersonRepository
         return await this.context.Persons.FindAsync(id);
     }
 
-    public async void Update(Person entity)
+    public void Update(Person entity)
     {
         if (entity == null)
         {
