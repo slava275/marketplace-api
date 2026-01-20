@@ -21,7 +21,7 @@ public class ReceiptDetailRepository : IReceiptDetailRepository
             throw new ArgumentNullException(nameof(entity), "The entity to add cannot be null.");
         }
 
-        this.context.Add(entity);
+        await this.context.AddAsync(entity);
     }
 
     public void Delete(ReceiptDetail entity)
