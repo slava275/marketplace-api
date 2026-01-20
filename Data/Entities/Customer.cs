@@ -1,3 +1,17 @@
-﻿// 🛒 Customer Entity
-// This class represents a customer who makes purchases
-// TODO: Define customer-specific properties and relationships
+using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.EntityFrameworkCore;
+
+namespace Data.Entities;
+
+[Index(nameof(PersonId), IsUnique = true)]
+public class Customer : BaseEntity
+{
+    public int PersonId { get; set; }
+
+    public int DiscountValue { get; set; }
+
+    [ForeignKey("PersonId")]
+    public Person Person { get; set; }
+
+    public ICollection<Receipt> Receipts { get; set; } = new List<Receipt>();
+}

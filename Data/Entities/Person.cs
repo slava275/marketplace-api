@@ -1,3 +1,10 @@
-﻿// 👤 Person Entity
-// This class represents a person (base class for customers, employees, etc.)
-// TODO: Define person properties like FirstName, LastName, Email, Phone, etc.
+namespace Data.Entities;
+
+public class Person : BaseEntity
+{
+    public string Name { get; set; }
+
+    public string Surname { get; set; }
+
+    public DateTime BirthDate { get; set; }
+}
