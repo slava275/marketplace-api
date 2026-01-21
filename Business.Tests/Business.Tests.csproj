@@ -7,7 +7,7 @@
       <AnalysisMode>AllEnabledByDefault</AnalysisMode>
       <CodeAnalysisTreatWarningsAsErrors>false</CodeAnalysisTreatWarningsAsErrors>
       <GenerateDocumentationFile>false</GenerateDocumentationFile>
-      <NoWarn>CA1707,CA1031,CA1861,CA8625,S4457</NoWarn>
+      <NoWarn>CA1707,CA1031,CA1861,CS8625,S4457</NoWarn>
     </PropertyGroup>
     <ItemGroup>
         <PackageReference Include="coverlet.collector" Version="6.0.0"/>
