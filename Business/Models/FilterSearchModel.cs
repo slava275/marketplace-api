@@ -1,3 +1,10 @@
-﻿// 🔍 Filter Search Model
-// This model represents search and filter criteria
-// TODO: Define filter search model properties and business logic
+namespace Business.Models;
+
+public class FilterSearchModel
+{
+    public int? CategoryId { get; set; }
+
+    public int? MinPrice { get; set; }
+
+    public int? MaxPrice { get; set; }
+}
