@@ -40,7 +40,7 @@ public class ReceiptRepository : IReceiptRepository
 
         if (receipt == null)
         {
-            throw new ArgumentException($"No Receipt found with ID {id}.");
+            return;
         }
 
         this.context.Receipts.Remove(receipt);

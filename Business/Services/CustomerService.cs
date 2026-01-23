@@ -48,13 +48,13 @@ public class CustomerService : ICustomerService
         return this.mapper.Map<IEnumerable<CustomerModel>>(customers);
     }
 
-    public async Task<CustomerModel> GetByIdAsync(int id)
+    public async Task<CustomerModel?> GetByIdAsync(int id)
     {
         var customer = await this.unitOfWork.CustomerRepository.GetByIdWithDetailsAsync(id);
 
         if (customer == null)
         {
-            return new CustomerModel();
+            return null;
         }
 
         return this.mapper.Map<CustomerModel>(customer);

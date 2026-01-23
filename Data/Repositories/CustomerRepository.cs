@@ -40,7 +40,7 @@ public class CustomerRepository : ICustomerRepository
 
         if (customer == null)
         {
-            throw new ArgumentException($"Customer with ID {id} not found.");
+            return;
         }
 
         this.context.Customers.Remove(customer);

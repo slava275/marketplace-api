@@ -134,7 +134,7 @@ public class ReceiptService : IReceiptService
         return this.mapper.Map<IEnumerable<ReceiptModel>>(receipts);
     }
 
-    public async Task<ReceiptModel> GetByIdAsync(int id)
+    public async Task<ReceiptModel?> GetByIdAsync(int id)
     {
         if (id <= 0)
         {
@@ -183,12 +183,20 @@ public class ReceiptService : IReceiptService
         }
 
         var receipt = await this.unitOfWork.ReceiptRepository.GetByIdWithDetailsAsync(receiptId);
-        ReceiptValidation.Validate(receipt!, receiptId);
 
-        var receiptDetail = receipt!.ReceiptDetails.FirstOrDefault(rd => rd.ProductId == productId);
+        if (receipt == null)
+        {
+            throw new InvalidCastException($"Receipt with ID {receiptId} not found.");
+        }
+
+        var receiptModel = this.mapper.Map<ReceiptModel>(receipt);
+        ReceiptValidation.Validate(receiptModel, receiptId);
+
+        var receiptDetail = receipt!.ReceiptDetails?.FirstOrDefault(rd => rd.ProductId == productId);
+
         if (receiptDetail == null)
         {
-            throw new MarketException($"Product ID {productId} not found in receipt ID {receiptId}.");
+            return;
         }
 
         if (quantity > receiptDetail.Quantity)

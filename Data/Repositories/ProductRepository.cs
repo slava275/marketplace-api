@@ -40,7 +40,7 @@ public class ProductRepository : IProductRepository
 
         if (product == null)
         {
-            throw new ArgumentException($"No Product found with ID {id}.");
+            return;
         }
 
         this.context.Products.Remove(product);

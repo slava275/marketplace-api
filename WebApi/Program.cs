@@ -1,4 +1,6 @@
+using Business;
 using Business.Interfaces;
+using Business.Services;
 using Data.Data;
 using Data.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -6,29 +8,45 @@ using WebApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// TODO: Configure basic MVC services
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
-// TODO: Configure database context based on operating system
+builder.Services.AddDbContext<TradeMarketDbContext>(options =>
+{
+    options.UseSqlite(builder.Configuration.GetSection("ConnectionStrings")["SqlLiteConnectionString"]);
+});
 
-// TODO: Register data seeding service
+builder.Services.AddAutoMapper(cfg => cfg.AddProfile<AutomapperProfile>());
 
-// TODO: Register Unit of Work pattern
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
-// TODO: Configure AutoMapper for entity-model mapping
+builder.Services.AddScoped<ICustomerService, CustomerService>();
+builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<IReceiptService, ReceiptService>();
+builder.Services.AddScoped<IStatisticService, StatisticService>();
 
-// TODO: Register business layer services
+builder.Services.AddTransient<DataSeeder>();
 
-// TODO: Seed initial data
+var app = builder.Build();
 
-// TODO: Configure development environment features
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
 
-// TODO: Configure middleware pipeline
+app.UseHttpsRedirection();
+app.UseAuthorization();
+app.MapControllers();
+
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    var seeder = services.GetRequiredService<DataSeeder>();
+    seeder.Seed();
+}
 
 app.Run();
 
-// 🚨 CRITICAL: DO NOT DELETE THIS CLASS!
-// This partial class is required for integration testing with WebApplicationFactory
-// It allows test projects to access the Program class and configure the test host
-// Removing this class will break all integration tests in WebApi.Tests project
-// This is a .NET 6+ pattern for enabling testing of top-level programs
 public partial class Program { }

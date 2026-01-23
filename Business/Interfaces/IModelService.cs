@@ -1,11 +1,11 @@
-﻿namespace Business.Interfaces;
+namespace Business.Interfaces;
 
 public interface IModelService<TModel>
     where TModel : class
 {
     Task<IEnumerable<TModel>> GetAllAsync();
 
-    Task<TModel> GetByIdAsync(int id);
+    Task<TModel?> GetByIdAsync(int id);
 
     Task<TModel> AddAsync(TModel model);
 

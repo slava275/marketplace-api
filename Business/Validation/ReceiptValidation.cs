@@ -1,10 +1,10 @@
-using Data.Entities;
+using Business.Models;
 
 namespace Business.Validation;
 
 public static class ReceiptValidation
 {
-    public static void Validate(Receipt receipt, int receiptId)
+    public static void Validate(ReceiptModel receipt, int receiptId)
     {
         if (receipt == null)
         {
@@ -14,11 +14,6 @@ public static class ReceiptValidation
         if (receipt.OperationDate > DateTime.Now)
         {
             throw new MarketException($"Receipt ID {receiptId} has a future date and cannot be modified.");
-        }
-
-        if (receipt.ReceiptDetails == null || receipt.ReceiptDetails.Count == 0)
-        {
-            throw new MarketException($"No receipt details found for receipt ID {receiptId}.");
         }
     }
 }

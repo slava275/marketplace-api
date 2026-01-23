@@ -92,7 +92,7 @@ public class ProductService : IProductService
         return this.mapper.Map<IEnumerable<ProductModel>>(products);
     }
 
-    public async Task<ProductModel> GetByIdAsync(int id)
+    public async Task<ProductModel?> GetByIdAsync(int id)
     {
         if (id <= 0)
         {

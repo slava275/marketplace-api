@@ -10,7 +10,7 @@ public static class CategoryModelValidation
         {
             throw new MarketException("Category model cannot be null.");
         }
-        else if (string.IsNullOrEmpty(model.Name))
+        else if (string.IsNullOrWhiteSpace(model.Name))
         {
             throw new MarketException("Category name cannot be null or empty.");
         }
