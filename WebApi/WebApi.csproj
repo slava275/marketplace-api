@@ -6,6 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>12</LangVersion>
     <PreserveCompilationContext>true</PreserveCompilationContext>
+    <NoWarn>S1118</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
